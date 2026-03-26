@@ -1,0 +1,215 @@
+{
+  "personal": {
+    "name": "Niraj Kumar",
+    "email": "kumarniraj11045@gmail.com",
+    "phone": "+91-9709678176",
+    "linkedin": "https://www.linkedin.com/in/kumarniraj04/",
+    "github": "https://github.com/niraj987"
+  },
+  "summary": "Data Science professional passionate about converting raw data into actionable business insights that drive strategic decisions, operational efficiency, and sustainable growth. Proficient in Python, SQL, Excel, Power BI, data cleaning, EDA, visualization, and building high-impact machine learning models including regression, decision trees, random forests, XGBoost, and K-Means clustering using scikit-learn. Skilled in analytical reporting and translating complex technical results into clear, stakeholder-friendly recommendations. Strong problem-solver with excellent communication and collaboration skills, continuously advancing expertise in feature engineering, big data, and scalable data solutions.",
+  "skills": {
+    "languages": [
+      "Python",
+      "Pandas",
+      "NumPy",
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "SQL",
+      "C",
+      "C++",
+      "Java"
+    ],
+    "skills": [
+      "Exploratory Data Analysis",
+      "Data Visualization",
+      "Statistics",
+      "Hypothesis testing",
+      "Data Analysis",
+      "Predictive analysis"
+    ],
+    "frameworks": [
+      "Flask"
+    ],
+    "tools": [
+      "Jupyter notebook",
+      "Spyder notebook",
+      "GitHub",
+      "VS Code",
+      "Power BI",
+      "Excel",
+      "MySQL Workbench"
+    ],
+    "databases": [
+      "MySQL"
+    ],
+    "softSkills": [
+      "Time Management",
+      "Adaptability",
+      "Problem-Solving",
+      "Leadership",
+      "Communication",
+      "Collaboration"
+    ]
+  },
+  "education": [
+    {
+      "institution": "Lovely Professional University",
+      "location": "Punjab, India",
+      "degree": "Bachelor of Technology - Computer Science and Engineering",
+      "duration": "Since Aug '23",
+      "score": "CGPA: 5.95"
+    },
+    {
+      "institution": "Chattradhari High School",
+      "location": "Dalsinghsarai, Bihar",
+      "degree": "Senior Secondary",
+      "duration": "Apr '19 - Mar '21",
+      "score": "Percentage - 82.6%"
+    },
+    {
+      "institution": "Chattradhari High School",
+      "location": "Dalsinghsarai, Bihar",
+      "degree": "Matriculate",
+      "duration": "Apr '18 - Mar '19",
+      "score": "Percentage - 80.8%"
+    }
+  ],
+  "certificates": [
+    {
+      "name": "The Complete data Analyst Bootcamp",
+      "issuer": "Udemy",
+      "date": "May '25",
+      "link": "https://drive.google.com/file/d/11q2XJMDDCvkRIz1x20bkp8bvL248QVDZ/view"
+    },
+    {
+      "name": "Computer Communications",
+      "issuer": "Coursera",
+      "date": "Oct '24",
+      "link": "https://drive.google.com/file/d/1UEInW5qWKVHs_zZ8a2tbD4J6wZ84RXka/view"
+    },
+    {
+      "name": "Fundamentals of Network Communication",
+      "issuer": "Coursera",
+      "date": "Oct '24",
+      "link": "https://drive.google.com/file/d/1cAEnTMDHMmOLIKKtNFjs3kROZbEEjywz/view"
+    },
+    {
+      "name": "Introduction to Hardware and Operating Systems",
+      "issuer": "Coursera",
+      "date": "Sep '24",
+      "link": "https://drive.google.com/file/d/1nmBkPgVHM57Y_GQ3Nh-MUAv_gT0BFibv/view"
+    },
+    {
+      "name": "The Bits and Bytes of Computer Networking",
+      "issuer": "Coursera",
+      "date": "Sep '24",
+      "link": "https://drive.google.com/file/d/1v60O5zU37MEKjlpMY-c6dSlRekv1R9fG/view"
+    },
+    {
+      "name": "Excel Dashboard for Beginners",
+      "issuer": "Simplilearn",
+      "date": "Apr '24",
+      "link": "https://drive.google.com/file/d/1Z9AcVfers4WWMOTXYTJ4nFFJ6nDTm-4k/view"
+    },
+    {
+      "name": "Learning Python for Data Analysis and Visualization Ver 1",
+      "issuer": "Udemy",
+      "date": "Feb '24",
+      "link": "https://drive.google.com/file/d/1XIFf0RfY26osiac7_xufTWw5kZ0jqBv0/view"
+    }
+  ],
+  "projects": [
+    {
+      "name": "Crypto Market Analysis & Prediction",
+      "date": "Apr '25",
+      "description": "Built a comprehensive dashboard and predictive model to analyze cryptocurrency market trends. Handled live API data, calculated moving averages, and implemented basic regression models to forecast short-term price movements of top coins.",
+      "techStack": [
+        "Python",
+        "Pandas",
+        "Scikit-Learn",
+        "APIs"
+      ],
+      "image": "/crypto analysis.jpg",
+      "github": "https://github.com/niraj987"
+    },
+    {
+      "name": "Healthcare Data Analysis Using Python",
+      "date": "Mar '25",
+      "description": "Collected and organized healthcare datasets, cleaned missing or inconsistent records using Python, and visualized key patient and treatment trends through EDA to support basic clinical insights.",
+      "techStack": [
+        "Python",
+        "Pandas",
+        "Seaborn",
+        "Excel"
+      ],
+      "image": "/healthcare analyis.png",
+      "github": "https://github.com/niraj987"
+    },
+    {
+      "name": "Customer Churn Prediction Model",
+      "date": "Jan '25",
+      "description": "Developed a machine learning model to predict customer churn in the telecom industry. Utilized Random Forest and XGBoost to achieve 87% accuracy, providing actionable insights for retention strategies.",
+      "techStack": [
+        "Python",
+        "Scikit-Learn",
+        "Matplotlib",
+        "Jupyter"
+      ],
+      "image": "/customer churn.png",
+      "github": "https://github.com/niraj987"
+    },
+    {
+      "name": "Sugar Consumption Analysis Using Python",
+      "date": "Feb '25",
+      "description": "Analysed sugar-consumption datasets by cleaning, organizing, and visualizing raw data using Python to identify consumption trends across age groups and regions.",
+      "techStack": [
+        "Python",
+        "NumPy",
+        "Pandas",
+        "Seaborn"
+      ],
+      "image": "/sugar analysis.png",
+      "github": "https://github.com/niraj987"
+    }
+  ],
+  "training": [
+    {
+      "title": "Data to Insight",
+      "institution": "Lovely Professional University",
+      "duration": "Jun '25 – Jul '25",
+      "details": "Learned core data analytics techniques by collecting, cleaning, and processing datasets using Python, Excel, and MySQL to build a strong foundation in data handling and interpretation. Created interactive visual dashboards in Power BI and applied analytical methods to interpret trends, summarize insights, and support data-driven decision-making.",
+      "skills": [
+        "Power BI",
+        "MySQL",
+        "Excel",
+        "Python",
+        "EDA",
+        "Dashboards"
+      ]
+    }
+  ],
+  "achievements": [
+    {
+      "title": "100+ Problems on LeetCode",
+      "description": "Consistently practiced Algorithmic problem solving and Data Structures.",
+      "icon": "code",
+      "link": "https://leetcode.com/u/Niraj_Aj_04/"
+    },
+    {
+      "title": "GeeksforGeeks, HackerRank, & HackerEarth",
+      "description": "Active participant and practitioner of competitive programming algorithms.",
+      "icon": "terminal"
+    },
+    {
+      "title": "CDP Project at Netra Hin Ashram",
+      "description": "Organized community development programs, educational sessions, and welfare activities for visually impaired individuals at Netra Hin Ashram, fostering digital literacy and social inclusion.",
+      "icon": "heart"
+    },
+    {
+      "title": "Hackathon – Top 10 Finalist",
+      "description": "Top 10 finalist in Hackathon for developing a real-world tech solution.",
+      "icon": "trophy"
+    }
+  ]
+}

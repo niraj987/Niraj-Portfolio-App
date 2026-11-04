@@ -1,26 +1,33 @@
 {
-  "name": "portfolio_app",
+  "name": "niraj-portfolio",
+  "version": "1.0.0",
   "private": true,
-  "version": "0.0.0",
-  "type": "module",
-  "scripts": {
-    "dev": "vite",
-    "build": "tsc && vite build",
-    "preview": "vite preview"
+  "engines": {
+    "node": ">=18.0.0"
   },
-  "devDependencies": {
-    "typescript": "~5.9.3",
-    "vite": "^7.3.1"
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint"
   },
   "dependencies": {
-    "@types/matter-js": "^0.20.2",
-    "@types/three": "^0.183.1",
-    "autoprefixer": "^10.4.27",
-    "gsap": "^3.14.2",
-    "matter-js": "^0.20.0",
-    "pdf-parse": "^2.4.5",
-    "postcss": "^8.5.8",
-    "tailwindcss": "^3.4.19",
-    "three": "^0.183.2"
+    "canvas-confetti": "^1.9.4",
+    "lucide-react": "^0.468.0",
+    "next": "^14.2.24",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "three": "^0.170.0"
+  },
+  "devDependencies": {
+    "@types/canvas-confetti": "^1.9.0",
+    "@types/node": "^20.17.10",
+    "@types/react": "^18.3.18",
+    "@types/react-dom": "^18.3.5",
+    "@types/three": "^0.170.0",
+    "autoprefixer": "^10.4.20",
+    "postcss": "^8.4.49",
+    "tailwindcss": "^3.4.17",
+    "typescript": "^5.6.3"
   }
 }

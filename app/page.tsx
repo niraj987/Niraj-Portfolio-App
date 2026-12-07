@@ -42,6 +42,8 @@ export default function HomePage() {
         <div className="absolute -top-48 left-1/4 h-[620px] w-[620px] rounded-full bg-blue-200/35 blur-[150px]"></div>
         <div className="absolute -right-24 top-1/3 h-[520px] w-[520px] rounded-full bg-sky-200/30 blur-[150px]"></div>
         <div className="absolute bottom-0 left-0 h-[520px] w-[600px] rounded-full bg-[#f4ead4]/70 blur-[140px]"></div>
+        {/* Faint frosted veil so the whole page reads as glass behind the cards */}
+        <div className="absolute inset-0 bg-white/20 backdrop-blur-[3px]"></div>
       </div>
 
       {/* Faint blueprint grid */}

@@ -22,8 +22,6 @@ export const metadata: Metadata = {
     "Agentic AI",
     "LangGraph",
     "Machine Learning",
-    "LightGBM",
-    "SHAP",
     "Portfolio",
     "3D Robot Agent"
   ],

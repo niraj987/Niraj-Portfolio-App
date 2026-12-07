@@ -122,10 +122,10 @@ export function processAgentQuery(query: string): AgentResponse {
     return {
       reply: `Machine Learning experience:
 
-• Core libraries: Scikit-learn, LightGBM, XGBoost, NumPy, Pandas, Polars.
+• Core libraries: Scikit-learn, XGBoost, NumPy, Pandas, Polars.
 • Imbalanced data: SMOTE resampling for fraud detection, where fraud is a fraction of a percent of transactions.
 • Models used: Random Forest, Isolation Forest for anomaly detection, gradient boosting, logistic regression for baselines.
-• Explainability: SHAP values to interpret feature importance and model decisions.
+• Explainability: feature-importance analysis to interpret model decisions.
 • Evaluation: precision, recall and PR-AUC chosen to match the decision, not default accuracy.`,
 
       actions: [
@@ -294,8 +294,8 @@ export function processAgentQuery(query: string): AgentResponse {
       reply: `Technical & soft skills:
 
 • Languages: Python, SQL, Java, JavaScript, HTML, CSS, C, C++.
-• ML & AI: Scikit-learn, LightGBM, XGBoost, SMOTE, Isolation Forest, SHAP, RAG, embeddings, MCP.
-• Frameworks: LangGraph, LangChain, Flask, FastAPI, Node.js, Express, React.
+• ML & AI: Scikit-learn, XGBoost, SMOTE, Isolation Forest, RAG, embeddings, MCP.
+• Frameworks: LangGraph, LangChain, Flask, Node.js, Express, React.
 • Tools: Git & GitHub, Jupyter, Power BI, Excel, MySQL, SQLite, vector databases (Chroma, Pinecone, Weaviate), Vercel.
 • Soft skills: written communication, structuring ambiguity, ownership and delivery discipline, collaboration, knowledge transfer, domain adaptability.`,
 
@@ -317,7 +317,7 @@ export function processAgentQuery(query: string): AgentResponse {
    github.com/niraj987/budget-buddy
 3. Interactive 3D Portfolio Guide Agent — this site, grounded in its own data.
    github.com/niraj987/Niraj-Portfolio-App
-4. HealthSphere AI — multi-disease clinical decision support (FastAPI + React 19).
+4. HealthSphere AI — multi-disease clinical decision support (Python service + React 19).
    github.com/niraj987/healthsphere-ai
 5. Credit Card Fraud Detection — SMOTE, Random Forest and Isolation Forest with honest evaluation.
    github.com/niraj987/Credit-card-fraud-Detection

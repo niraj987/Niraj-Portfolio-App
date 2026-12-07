@@ -41,7 +41,7 @@ export const About: React.FC = () => {
   const facts = [
     { label: "Based in", value: portfolioData.personal.location },
     { label: "Education", value: "B.Tech CSE, LPU (2023 – 2027)" },
-    { label: "Core stack", value: "Python · LangGraph · LightGBM · SQL" },
+    { label: "Core stack", value: "Python · LangGraph · XGBoost · SQL" },
     { label: "Status", value: "Open to full-time roles & internships" }
   ];
 

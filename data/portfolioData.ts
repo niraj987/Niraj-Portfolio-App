@@ -177,7 +177,6 @@ export const portfolioData = {
         { name: "Agentic AI", level: "Advanced", highlight: true },
         { name: "LangGraph Multi-Agent", level: "Advanced", highlight: true },
         { name: "LangChain", level: "Advanced", highlight: true },
-        { name: "Autonomous Tool Chaining", level: "Advanced", highlight: true },
         { name: "Plan-Act-Observe Workflows", level: "Advanced", highlight: true },
         { name: "Retrieval-Augmented Generation (RAG)", level: "Proficient", highlight: true },
         { name: "Google Gemini API", level: "Proficient", highlight: true },
@@ -193,12 +192,11 @@ export const portfolioData = {
       evidence: "Applied in the credit-card fraud detection pipeline and customer analytics work.",
       skills: [
         { name: "Scikit-learn", level: "Advanced", highlight: true },
-        { name: "LightGBM & XGBoost", level: "Advanced", highlight: true },
+        { name: "XGBoost", level: "Advanced", highlight: true },
         { name: "Feature Engineering", level: "Advanced", highlight: true },
         { name: "SMOTE & Imbalanced Data", level: "Proficient", highlight: true },
         { name: "Random Forest", level: "Advanced", highlight: true },
         { name: "Isolation Forest (Anomaly Detection)", level: "Proficient", highlight: true },
-        { name: "SHAP Explainability", level: "Proficient", highlight: true },
         { name: "Model Evaluation (PR-AUC, Recall)", level: "Proficient", highlight: false },
         { name: "Hypothesis Testing", level: "Proficient", highlight: false }
       ]
@@ -221,23 +219,6 @@ export const portfolioData = {
       ]
     },
     {
-      title: "Core CS & Algorithms",
-      description: "Algorithmic problem-solving and software engineering",
-      icon: "Code2",
-      evidence: "Built through 200+ LeetCode problems in Java and full-stack project work.",
-      skills: [
-        { name: "Data Structures & Algorithms", level: "Advanced", highlight: true },
-        { name: "Java (200+ LeetCode)", level: "Advanced", highlight: true },
-        { name: "Python", level: "Advanced", highlight: true },
-        { name: "Dynamic Programming", level: "Proficient", highlight: true },
-        { name: "Graph Algorithms (BFS/DFS)", level: "Proficient", highlight: true },
-        { name: "JavaScript", level: "Proficient", highlight: true },
-        { name: "SQL", level: "Advanced", highlight: true },
-        { name: "C / C++", level: "Working", highlight: false },
-        { name: "HTML & CSS", level: "Proficient", highlight: false }
-      ]
-    },
-    {
       title: "Platforms & Tooling",
       description: "Frameworks, databases, deployment and delivery tooling",
       icon: "Wrench",
@@ -246,7 +227,7 @@ export const portfolioData = {
         { name: "Git & GitHub", level: "Advanced", highlight: true },
         { name: "Jupyter Notebook", level: "Advanced", highlight: false },
         { name: "VS Code", level: "Advanced", highlight: false },
-        { name: "Flask & FastAPI", level: "Proficient", highlight: true },
+        { name: "Flask", level: "Proficient", highlight: true },
         { name: "Node.js & Express", level: "Proficient", highlight: true },
         { name: "SQLite & MySQL", level: "Proficient", highlight: true },
         { name: "Vector DB (Chroma, Pinecone, Weaviate)", level: "Proficient", highlight: true },
@@ -318,7 +299,7 @@ export const portfolioData = {
       metrics: [
         { label: "Coordinated agents", value: "6" },
         { label: "Verification", value: "Claim-level, source-linked" },
-        { label: "Delivery", value: "Deployed full-stack app" }
+        { label: "Delivery", value: "Deployed full-stack website" }
       ],
       techStack: [
         "Python",
@@ -412,22 +393,22 @@ export const portfolioData = {
       role: "Solo developer",
       duration: "6 weeks",
       description:
-        "A clinical decision-support application covering multiple disease screening flows, with a FastAPI backend serving predictions and a React 19 interface for clinicians.",
+        "A clinical decision-support website covering multiple disease screening flows, with a Python service layer serving predictions and a React 19 interface for clinicians.",
       problem:
         "Screening logic spread across separate tools slows a clinician down and makes the reasoning hard to follow. A support tool has to show how a risk estimate was reached, not just present a label.",
       bullets: [
-        "Designed a multi-disease screening flow with a FastAPI service handling the model and data layer.",
+        "Designed a multi-disease screening flow with a Python REST service handling the model and data layer.",
         "Built the clinician-facing interface in React 19, keeping each prediction tied to the inputs that produced it.",
-        "Shipped as a deployed web application rather than a notebook, so the workflow can be tested end to end."
+        "Shipped as a deployed website rather than a notebook, so the workflow can be tested end to end."
       ],
       outcome:
         "A working, deployed screening tool where a clinician enters patient inputs and receives a risk result with the contributing factors visible next to it.",
       metrics: [
         { label: "Scope", value: "Multi-disease screening" },
-        { label: "Backend", value: "FastAPI" },
+        { label: "Backend", value: "Python REST API" },
         { label: "Status", value: "Deployed" }
       ],
-      techStack: ["Python", "FastAPI", "React 19", "JavaScript", "REST API"],
+      techStack: ["Python", "React 19", "JavaScript", "REST API"],
       image: "/projects/healthsphere.jpg",
       githubUrl: "https://github.com/niraj987/healthsphere-ai",
       liveUrl: "https://healthsphere-ai-mauve.vercel.app",
@@ -704,7 +685,7 @@ export const portfolioData = {
   faqs: [
     {
       q: "What are your core technical strengths?",
-      a: "Agentic AI (LangGraph, LangChain, Gemini API, RAG), machine learning for imbalanced problems (Scikit-learn, LightGBM, SMOTE, Isolation Forest), and analytics with Python, Pandas, SQL and Power BI."
+      a: "Agentic AI (LangGraph, LangChain, Gemini API, RAG), machine learning for imbalanced problems (Scikit-learn, XGBoost, SMOTE, Isolation Forest), and analytics with Python, Pandas, SQL and Power BI."
     },
     {
       q: "Are you available for hiring or internships?",

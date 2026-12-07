@@ -17,7 +17,7 @@ export const About: React.FC = () => {
 
   const stats = [
     { label: "Degree", value: "B.Tech CSE", detail: "LPU · CGPA 7.4" },
-    { label: "Projects shipped", value: "6", detail: "End-to-end, documented" },
+    { label: "Projects shipped", value: "8", detail: "End-to-end, documented" },
     { label: "DSA in Java", value: "200+", detail: "LeetCode problems solved" },
     { label: "Certifications", value: "7", detail: "Coursera, Udemy, Simplilearn" }
   ];

@@ -273,7 +273,7 @@ export const portfolioData = {
       name: "Ownership & delivery discipline",
       description:
         "Shipping end-to-end on a schedule: data, model, interface, documentation. No hand-off gaps.",
-      evidence: "Seven completed projects delivered alongside a full-time engineering degree."
+      evidence: "Eight completed projects delivered alongside a full-time engineering degree."
     },
     {
       name: "Cross-functional collaboration",

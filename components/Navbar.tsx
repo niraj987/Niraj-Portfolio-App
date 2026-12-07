@@ -18,6 +18,7 @@ export const Navbar: React.FC = () => {
 
   const navLinks = [
     { name: "About", href: "#about" },
+    { name: "Experience", href: "#experience" },
     { name: "Skills", href: "#skills" },
     { name: "Projects", href: "#projects" },
     { name: "Education", href: "#education" },
@@ -55,12 +56,12 @@ export const Navbar: React.FC = () => {
         </a>
 
         {/* Desktop Navigation */}
-        <nav className="hidden lg:flex items-center gap-7">
+        <nav className="hidden lg:flex items-center gap-5 xl:gap-6">
           {navLinks.map((link) => (
             <a
               key={link.name}
               href={link.href}
-              className="text-xs font-medium text-slate-600 hover:text-blue-800 transition-colors uppercase tracking-wider relative group py-1"
+              className="text-[0.72rem] font-semibold text-slate-600 hover:text-blue-800 transition-colors uppercase tracking-[0.1em] relative group py-1"
             >
               {link.name}
               <span className="absolute bottom-0 left-0 w-0 h-[1.5px] bg-blue-600 transition-all duration-300 group-hover:w-full"></span>

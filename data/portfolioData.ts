@@ -108,12 +108,12 @@ export const portfolioData = {
     availability: "Actively available for AI Engineer, ML Engineer, Data Scientist, Data Analyst, and Risk Consultant roles.",
 
     positioning:
-      "I build AI systems that have to justify their answers: multi-agent pipelines that trace every claim to its source, and analytics where a number comes with the reasoning that produced it.",
+      "I build AI systems that have to justify their answers: multi-agent pipelines in which every claim traces back to a source, and analytics in which a number arrives with the reasoning behind it.",
 
     narrative: [
-      "I am a final-year Computer Science and Engineering student at Lovely Professional University. Most of my work sits at the point where a model stops being an experiment and becomes something someone acts on — a report a analyst can defend, a savings plan a user can follow, a fraud score that comes with its evidence.",
-      "My main project, Earnings Desk, coordinates six specialised agents to turn a long earnings report into revenue analysis, risk notes and an outlook — with every claim traced back to the statement it came from. Alongside it I built Budget Buddy, an autonomous Gemini agent that recomputes a savings plan when someone falls behind, and machine learning pipelines for fraud detection and customer analytics.",
-      "What I enjoy is the unglamorous middle: designing agent roles and data contracts, deciding which metric actually measures the thing, cleaning data until the analysis is trustworthy, and writing the explanation that makes the result usable. I work end-to-end and I would rather document a limitation than quietly hide it.",
+      "I am a final-year Computer Science and Engineering student at Lovely Professional University, working at the point where a model stops being an experiment and becomes something a team can act on: a report an analyst can defend, a savings plan a user can follow, a fraud score that arrives with its evidence.",
+      "Earnings Desk, my main project, coordinates six specialised agents to turn a long earnings report into revenue analysis, risk notes and an outlook, with every claim traced back to the statement it came from. Alongside it I built Budget Buddy, an autonomous Gemini agent that rebuilds a savings plan when a user falls behind, and machine learning pipelines for fraud detection and customer analytics.",
+      "The work I enjoy is the middle layer most demos skip: defining agent roles and data contracts, choosing the metric that actually measures the decision, cleaning data until the analysis holds, and writing the explanation that makes the result usable. I work end to end, and I document limitations rather than hide them.",
     ],
 
     focusAreas: [
@@ -332,6 +332,7 @@ export const portfolioData = {
         "Vite",
         "Tailwind CSS"
       ],
+      image: "/projects/earnings-desk.jpg",
       githubUrl: "https://github.com/niraj987/earnings-desk",
       liveUrl: "https://earningsdesk-two.vercel.app/",
       featured: true
@@ -369,6 +370,7 @@ export const portfolioData = {
         "CSS3",
         "JSON"
       ],
+      image: "/projects/budget-buddy.jpg",
       githubUrl: "https://github.com/niraj987/budget-buddy",
       featured: true
     },
@@ -397,6 +399,7 @@ export const portfolioData = {
         { label: "Surface", value: "In-page + widget" }
       ],
       techStack: ["Three.js", "TypeScript", "Next.js", "React", "Tailwind CSS"],
+      image: "/projects/portfolio-guide.jpg",
       githubUrl: "https://github.com/niraj987/Niraj-Portfolio-App",
       featured: true
     },
@@ -425,6 +428,7 @@ export const portfolioData = {
         { label: "Status", value: "Deployed" }
       ],
       techStack: ["Python", "FastAPI", "React 19", "JavaScript", "REST API"],
+      image: "/projects/healthsphere.jpg",
       githubUrl: "https://github.com/niraj987/healthsphere-ai",
       liveUrl: "https://healthsphere-ai-mauve.vercel.app",
       featured: false
@@ -454,6 +458,7 @@ export const portfolioData = {
         { label: "Metric focus", value: "Precision / recall" }
       ],
       techStack: ["Python", "Scikit-learn", "Pandas", "NumPy", "SMOTE", "Matplotlib"],
+      image: "/projects/fraud-detection.jpg",
       githubUrl: "https://github.com/niraj987/Credit-card-fraud-Detection",
       featured: false
     },
@@ -483,7 +488,7 @@ export const portfolioData = {
       ],
       techStack: ["Python", "Pandas", "Matplotlib", "Statistical Modeling", "Financial Analytics"],
       githubUrl: "https://github.com/niraj987/crypto-analysis",
-      image: "/crypto analysis.jpg",
+      image: "/projects/crypto-analysis.jpg",
       featured: false
     },
     {
@@ -511,6 +516,7 @@ export const portfolioData = {
         { label: "Extra", value: "Segment breakdown" }
       ],
       techStack: ["Python", "Pandas", "SciPy", "Statistics", "Jupyter Notebook"],
+      image: "/projects/ab-testing.jpg",
       githubUrl: "https://github.com/niraj987/ecommerce-ab-testing-analysis",
       featured: false
     },
@@ -540,10 +546,52 @@ export const portfolioData = {
       ],
       techStack: ["Python", "Pandas", "Seaborn", "Statistics", "Hypothesis Testing"],
       githubUrl: "https://github.com/niraj987/HealthCare-Data-analysis",
-      image: "/healthcare analyis.png",
+      image: "/projects/healthcare-analytics.jpg",
       featured: false
     }
   ] as Project[],
+
+  experience: [
+    {
+      id: "data-science-analytics",
+      title: "Data Science & Analytics",
+      subtitle: "Applied analytics practice built across academic projects, formal training and coursework",
+      period: "2025 — 2026",
+      intro:
+        "Analytics work that starts from the decision a stakeholder has to make and works backwards: clean the data, test the assumption, quantify the uncertainty, then present the result in a form that can be challenged.",
+      groups: [
+        {
+          label: "Selected projects",
+          items: [
+            "Crypto market volatility — rolling statistics, volatility clustering and Sharpe-ratio comparison across Bitcoin, Ethereum and major altcoins.",
+            "E-commerce A/B testing — effect size with confidence intervals, distributional checks and segment-level breakdowns.",
+            "Healthcare risk analysis — missing-data imputation, hypothesis testing and identification of early risk indicators."
+          ]
+        },
+        {
+          label: "Competencies",
+          items: [
+            "Exploratory data analysis and statistical inference",
+            "Hypothesis testing and effect-size estimation",
+            "Data cleaning, imputation and outlier handling",
+            "Dashboard design and data visualisation",
+            "Predictive analysis and model evaluation"
+          ]
+        },
+        {
+          label: "Tools",
+          items: ["Python", "Pandas", "Polars", "SQL", "Power BI", "Excel", "Jupyter Notebook"]
+        },
+        {
+          label: "Training",
+          items: [
+            "LPU — Data Analytics & Business Intelligence training (Jun – Jul 2025)",
+            "The Complete Data Analyst Bootcamp — Udemy (May 2025)"
+          ]
+        }
+      ]
+    }
+  ],
 
   education: [
     {
@@ -668,7 +716,7 @@ export const portfolioData = {
     },
     {
       q: "What is your experience in data science and analytics?",
-      a: "I have built a fraud detection pipeline with SMOTE and Isolation Forest, crypto market volatility analysis with rolling statistics and Sharpe ratios, an A/B testing analysis, and healthcare risk analysis — all in Python and SQL, with Power BI for reporting."
+      a: "My analytics work covers three applied studies: crypto market volatility using rolling statistics and Sharpe ratios, e-commerce A/B testing with effect sizes, confidence intervals and segment breakdowns, and healthcare risk analysis built on imputation and hypothesis testing. The methods are exploratory data analysis, statistical inference, data cleaning and predictive analysis; the tooling is Python, Pandas, Polars, SQL, Power BI and Excel, supported by LPU's Data Analytics & Business Intelligence training and The Complete Data Analyst Bootcamp on Udemy."
     }
   ]
 };

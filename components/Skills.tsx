@@ -8,16 +8,17 @@ import {
   Wrench,
   Search,
   BarChart3,
-  CheckCircle2,
-  ArrowRight
+  ArrowRight,
+  CheckCircle2
 } from "lucide-react";
 import { portfolioData, SkillLevel } from "@/data/portfolioData";
 import { SectionHeader } from "./SectionHeader";
+import { SoftSkillsRail } from "./SoftSkillsRail";
 
 const levelStyles: Record<SkillLevel, string> = {
-  Advanced: "bg-blue-600/10 text-blue-900 border-blue-600/30",
-  Proficient: "bg-sky-600/10 text-sky-900 border-sky-600/30",
-  Working: "bg-white/70 text-slate-600 border-slate-400/30"
+  Advanced: "bg-blue-50 text-blue-900 border-blue-600/25",
+  Proficient: "bg-sky-50 text-sky-900 border-sky-600/25",
+  Working: "bg-slate-50 text-slate-600 border-slate-400/25"
 };
 
 const levelDot: Record<SkillLevel, string> = {
@@ -25,6 +26,25 @@ const levelDot: Record<SkillLevel, string> = {
   Proficient: "bg-sky-600",
   Working: "bg-slate-400"
 };
+
+const levelSteps: Record<SkillLevel, number> = {
+  Advanced: 3,
+  Proficient: 2,
+  Working: 1
+};
+
+const LevelMeter: React.FC<{ level: SkillLevel }> = ({ level }) => (
+  <span className="flex shrink-0 items-center gap-[3px]" aria-hidden="true">
+    {[1, 2, 3].map((step) => (
+      <span
+        key={step}
+        className={`h-[0.72rem] w-[3px] rounded-full ${
+          step <= levelSteps[level] ? levelDot[level] : "bg-slate-200"
+        }`}
+      />
+    ))}
+  </span>
+);
 
 export const Skills: React.FC = () => {
   const [selectedCategory, setSelectedCategory] = useState<string>("All");
@@ -56,41 +76,47 @@ export const Skills: React.FC = () => {
     );
 
   return (
-    <section id="skills" className="py-24 relative overflow-hidden">
-      <div className="absolute top-1/2 right-1/4 -translate-y-1/2 w-[600px] h-[600px] bg-sky-200/40 rounded-full blur-[150px] pointer-events-none"></div>
+    <section id="skills" className="relative overflow-hidden py-24">
+      <div className="pointer-events-none absolute right-1/4 top-1/2 h-[600px] w-[600px] -translate-y-1/2 rounded-full bg-sky-200/35 blur-[150px]" />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeader
           eyebrow="Capabilities"
-          title={"Skills & how I use them"}
-          subtitle="Grouped by domain, with an honest proficiency level and a pointer to where each area has actually been applied."
+          title="Skills & how I use them"
+          subtitle="Grouped by domain, each with a stated proficiency level and a pointer to where the capability has actually been applied."
           align="left"
         />
 
+        <div className="mb-12">
+          <SoftSkillsRail />
+        </div>
+
         {/* Level legend */}
-        <div className="flex flex-wrap items-center gap-x-6 gap-y-2 mb-8 text-[11px] text-slate-600">
-          <span className="font-mono uppercase tracking-wider text-slate-500 text-[10px]">
+        <div className="mb-8 flex flex-wrap items-center gap-x-6 gap-y-2.5 rounded-2xl border border-blue-900/10 bg-white/70 px-5 py-3.5">
+          <span className="text-[0.68rem] font-semibold uppercase tracking-[0.16em] text-slate-500">
             Proficiency
           </span>
           {(["Advanced", "Proficient", "Working"] as SkillLevel[]).map((level) => (
-            <span key={level} className="flex items-center gap-1.5">
-              <span className={`w-1.5 h-1.5 rounded-full ${levelDot[level]}`}></span>
-              {level}
-              <span className="text-slate-400 font-mono">({countByLevel(level)})</span>
+            <span key={level} className="flex items-center gap-2 text-[0.82rem] text-slate-600">
+              <span className={`h-1.5 w-1.5 rounded-full ${levelDot[level]}`} />
+              <span className="font-medium text-slate-700">{level}</span>
+              <span className="font-mono text-[0.72rem] text-slate-400">
+                {countByLevel(level)}
+              </span>
             </span>
           ))}
         </div>
 
         {/* Filters + search */}
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
-          <div className="flex flex-wrap items-center gap-1.5">
+        <div className="mb-9 flex flex-col justify-between gap-4 md:flex-row md:items-center">
+          <div className="flex flex-wrap items-center gap-2">
             {["All", ...portfolioData.skillCategories.map((c) => c.title)].map((cat) => (
               <button
                 key={cat}
                 onClick={() => setSelectedCategory(cat)}
-                className={`text-[11px] font-medium px-3.5 py-1.5 rounded-full transition-all duration-300 ${
+                className={`rounded-full px-3.5 py-2 text-[0.78rem] font-semibold transition-all duration-300 ${
                   selectedCategory === cat
-                    ? "bg-blue-700 text-white border border-blue-700"
+                    ? "border border-blue-700 bg-blue-700 text-white shadow-[0_6px_16px_rgba(29,78,216,0.22)]"
                     : "glass-pill text-slate-600 hover:text-slate-900"
                 }`}
               >
@@ -99,59 +125,71 @@ export const Skills: React.FC = () => {
             ))}
           </div>
 
-          <div className="relative w-full md:w-64 shrink-0">
-            <Search className="w-4 h-4 text-slate-500 absolute left-3.5 top-1/2 -translate-y-1/2" />
+          <div className="relative w-full shrink-0 md:w-64">
+            <Search className="absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search a skill…"
-              className="w-full bg-white/80 border border-blue-900/12 rounded-full pl-10 pr-4 py-2 text-xs text-slate-900 placeholder-slate-400 focus:outline-none focus:border-blue-600 transition"
+              className="w-full rounded-full border border-blue-900/12 bg-white py-2.5 pl-10 pr-4 text-[0.82rem] text-slate-900 placeholder-slate-400 transition focus:border-blue-600 focus:outline-none"
             />
           </div>
         </div>
 
         {/* Technical skill cards */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3">
           {filteredCategories.map((category) => {
             const Icon = getCategoryIcon(category.title);
             return (
               <div
                 key={category.title}
-                className="rounded-2xl glass-card p-6 flex flex-col group"
+                className="glass-card glass-card-hover flex flex-col rounded-3xl p-6 sm:p-7"
               >
-                <div className="flex items-start gap-3 mb-4">
-                  <div className="p-2 rounded-xl bg-blue-900/[0.04] text-blue-700 shrink-0 group-hover:bg-blue-600/15 transition">
-                    <Icon className="w-4 h-4" />
+                <div className="flex items-start gap-3.5">
+                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-blue-700 ring-1 ring-blue-900/5">
+                    <Icon className="h-[1.1rem] w-[1.1rem]" />
                   </div>
-                  <div>
-                    <h3 className="text-sm font-bold text-slate-900 leading-snug">{category.title}</h3>
-                    <p className="text-[11px] text-slate-500 leading-snug mt-0.5">
+                  <div className="min-w-0 flex-1">
+                    <h3 className="text-[1.02rem] font-bold leading-snug text-slate-900">
+                      {category.title}
+                    </h3>
+                    <p className="mt-1 text-[0.82rem] leading-snug text-slate-500">
                       {category.description}
                     </p>
                   </div>
+                  <span className="shrink-0 rounded-full border border-blue-900/10 bg-[#f6f8fc] px-2 py-0.5 font-mono text-[0.66rem] text-slate-500">
+                    {category.skills.length}
+                  </span>
                 </div>
 
-                <ul className="space-y-1.5 flex-1">
+                <ul className="mt-5 flex-1 divide-y divide-blue-900/[0.06]">
                   {category.skills.map((skill) => (
-                    <li
-                      key={skill.name}
-                      className="flex items-center justify-between gap-3 py-1 border-b border-blue-900/[0.06] last:border-0"
-                    >
-                      <span className="text-sm text-slate-700 leading-snug">{skill.name}</span>
+                    <li key={skill.name} className="flex items-center gap-3 py-[0.55rem]">
+                      <span className="flex-1 text-[0.92rem] leading-snug text-slate-700">
+                        {skill.name}
+                      </span>
                       {skill.level && (
-                        <span
-                          className={`text-[9px] font-mono uppercase tracking-wider px-1.5 py-0.5 rounded border shrink-0 ${levelStyles[skill.level]}`}
-                        >
-                          {skill.level}
-                        </span>
+                        <>
+                          <LevelMeter level={skill.level} />
+                          <span
+                            className={`w-[5.4rem] shrink-0 rounded border px-1.5 py-0.5 text-center text-[0.6rem] font-semibold uppercase tracking-[0.1em] ${levelStyles[skill.level]}`}
+                          >
+                            {skill.level}
+                          </span>
+                        </>
                       )}
                     </li>
                   ))}
                 </ul>
 
-                <div className="mt-4 pt-3 border-t border-blue-900/10 text-[10px] text-slate-500 leading-relaxed">
-                  {category.evidence}
+                <div className="inset-panel mt-5 rounded-xl px-3.5 py-3">
+                  <span className="mb-1 block text-[0.6rem] font-semibold uppercase tracking-[0.16em] text-slate-500">
+                    Applied in
+                  </span>
+                  <p className="text-[0.8rem] leading-relaxed text-slate-600">
+                    {category.evidence}
+                  </p>
                 </div>
               </div>
             );
@@ -159,42 +197,47 @@ export const Skills: React.FC = () => {
         </div>
 
         {filteredCategories.length === 0 && (
-          <p className="text-center text-xs text-slate-500 py-10">
+          <p className="py-10 text-center text-[0.9rem] text-slate-500">
             No skills match “{searchQuery}”. Try a broader term.
           </p>
         )}
 
-        {/* Soft skills */}
-        <div id="soft-skills" className="mt-20 pt-14 border-t border-blue-900/10">
-          <div className="max-w-3xl mb-8">
-            <div className="flex items-center gap-2.5 mb-3">
-              <span className="h-[1px] w-6 bg-sky-600/50"></span>
-              <span className="text-[10px] font-mono text-sky-700 tracking-[0.2em] uppercase">
+        {/* Soft skills detail */}
+        <div id="soft-skills" className="mt-20 border-t border-blue-900/10 pt-14">
+          <div className="mb-9 max-w-3xl">
+            <div className="mb-3 flex items-center gap-2.5">
+              <span className="h-[1px] w-6 bg-sky-600/50" />
+              <span className="text-[0.68rem] font-semibold uppercase tracking-[0.2em] text-sky-700">
                 Beyond the stack
               </span>
             </div>
-            <h3 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">
+            <h3 className="text-[1.7rem] font-bold tracking-tight text-slate-900 sm:text-[2rem]">
               Soft skills, with evidence
             </h3>
-            <p className="mt-3 text-sm text-slate-600 leading-relaxed">
-              These are the parts of the job that decide whether technical work gets used. Each one
-              below is tied to something concrete rather than a claim.
+            <p className="mt-3 text-[1rem] leading-[1.75] text-slate-600">
+              These are the parts of the job that decide whether technical work gets used. Each
+              one below is tied to something concrete rather than a claim.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
             {portfolioData.softSkills.map((skill) => (
-              <div key={skill.name} className="rounded-2xl glass-card p-6 flex flex-col">
-                <div className="flex items-center gap-2 mb-3">
-                  <CheckCircle2 className="w-4 h-4 text-sky-600 shrink-0" />
-                  <h4 className="text-sm font-bold text-slate-900 leading-snug">{skill.name}</h4>
+              <div key={skill.name} className="glass-card glass-card-hover flex flex-col rounded-3xl p-6">
+                <div className="mb-3 flex items-center gap-2.5">
+                  <CheckCircle2 className="h-[1.05rem] w-[1.05rem] shrink-0 text-sky-600" />
+                  <h4 className="text-[1rem] font-bold leading-snug text-slate-900">
+                    {skill.name}
+                  </h4>
                 </div>
-                <p className="text-sm text-slate-700 leading-relaxed mb-3">{skill.description}</p>
-                <div className="mt-auto pt-3 border-t border-blue-900/10">
-                  <span className="text-[9px] font-mono uppercase tracking-wider text-slate-500 block mb-1">
-                    Where it shows
-                  </span>
-                  <p className="text-xs text-slate-500 leading-relaxed">{skill.evidence}</p>
+                <p className="text-[0.92rem] leading-[1.7] text-slate-600">{skill.description}</p>
+
+                <div className="mt-auto pt-4">
+                  <div className="inset-panel rounded-xl px-3.5 py-3">
+                    <span className="mb-1 block text-[0.6rem] font-semibold uppercase tracking-[0.16em] text-slate-500">
+                      Where it shows
+                    </span>
+                    <p className="text-[0.84rem] leading-relaxed text-slate-600">{skill.evidence}</p>
+                  </div>
                 </div>
               </div>
             ))}
@@ -203,10 +246,10 @@ export const Skills: React.FC = () => {
           <div className="mt-8">
             <a
               href="#projects"
-              className="inline-flex items-center gap-2 text-xs font-semibold text-blue-800 hover:text-blue-900 transition group"
+              className="group inline-flex items-center gap-2 text-[0.82rem] font-semibold text-blue-800 transition hover:text-blue-900"
             >
               <span>See these in practice</span>
-              <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
+              <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
             </a>
           </div>
         </div>

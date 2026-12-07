@@ -30,18 +30,18 @@ export const SectionHeader: React.FC<SectionHeaderProps> = ({
           }`}
         >
           <span className="h-[1px] w-6 bg-blue-600/50"></span>
-          <span className="text-[10px] font-mono text-blue-700 tracking-[0.2em] uppercase">
+          <span className="text-[0.72rem] font-semibold tracking-[0.2em] uppercase text-blue-700">
             {eyebrow}
           </span>
         </div>
       )}
 
-      <h2 className="text-3xl sm:text-4xl lg:text-[2.75rem] font-extrabold tracking-tight text-slate-900 leading-tight">
+      <h2 className="text-[2.05rem] sm:text-[2.45rem] lg:text-[2.9rem] font-extrabold tracking-tight text-slate-900 leading-[1.12]">
         {title}
       </h2>
 
       {subtitle && (
-        <p className="mt-3.5 text-base text-slate-600 leading-relaxed max-w-2xl mx-auto font-normal">
+        <p className="mt-4 text-[1.02rem] sm:text-[1.08rem] text-slate-600 leading-[1.7] max-w-2xl mx-auto font-normal">
           {subtitle}
         </p>
       )}

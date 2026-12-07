@@ -43,3 +43,5 @@ public/profile*.jpeg
 NIraj0*.pdf
 
 .vercel
+
+*.tsbuildinfo

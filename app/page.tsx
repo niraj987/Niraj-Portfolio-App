@@ -13,7 +13,6 @@ import { Achievements } from "@/components/Achievements";
 import { Contact } from "@/components/Contact";
 import { Footer } from "@/components/Footer";
 import { PortfolioAgentWidget } from "@/components/PortfolioAgentWidget";
-import { LiquidFluidBackground } from "@/components/LiquidFluidBackground";
 
 export default function HomePage() {
   const [selectedCategory, setSelectedCategory] = useState<string>("All");
@@ -35,48 +34,53 @@ export default function HomePage() {
   };
 
   return (
-    <main className="relative min-h-screen bg-[#030712] text-slate-100 overflow-x-hidden selection:bg-amber-400 selection:text-[#030712]">
-      {/* 3D Realistic Liquid Fluid & Splashing Droplet Background */}
-      <LiquidFluidBackground />
+    <main className="relative min-h-screen bg-[#fbf9f3] text-slate-700 overflow-x-hidden selection:bg-blue-200 selection:text-blue-950">
+      {/* Static cream → blue wash. No animation, no bouncing objects. */}
+      <div className="fixed inset-0 pointer-events-none z-0">
+        <div className="absolute inset-0 bg-gradient-to-b from-[#fcfaf4] via-[#f8f7f2] to-[#eef2f8]"></div>
+        <div className="absolute -top-48 left-1/4 w-[620px] h-[620px] rounded-full bg-blue-200/35 blur-[150px]"></div>
+        <div className="absolute top-1/3 -right-24 w-[520px] h-[520px] rounded-full bg-sky-200/30 blur-[150px]"></div>
+        <div className="absolute bottom-0 left-0 w-[600px] h-[520px] rounded-full bg-[#f4ead4]/70 blur-[140px]"></div>
+      </div>
 
-      {/* Subtle blueprint grid overlay */}
-      <div className="fixed inset-0 bg-[linear-gradient(to_right,#ffffff03_1px,transparent_1px),linear-gradient(to_bottom,#ffffff03_1px,transparent_1px)] bg-[size:5rem_5rem] pointer-events-none z-0"></div>
+      {/* Faint blueprint grid */}
+      <div className="fixed inset-0 bg-[linear-gradient(to_right,#1e3a5f08_1px,transparent_1px),linear-gradient(to_bottom,#1e3a5f08_1px,transparent_1px)] bg-[size:5rem_5rem] pointer-events-none z-0"></div>
 
-      <Navbar />
+      <div className="relative z-10">
+        <Navbar />
 
-      <Hero />
+        <Hero />
 
-      {/* 3D Robot Interactive Agent Showcase Station */}
-      <AgentShowcase
-        onFilterProjects={handleFilterProjects}
-        onHighlightProjects={handleHighlightProjects}
-      />
+        <AgentShowcase
+          onFilterProjects={handleFilterProjects}
+          onHighlightProjects={handleHighlightProjects}
+        />
 
-      <About />
+        <About />
 
-      <Skills />
+        <Skills />
 
-      <Projects
-        selectedCategory={selectedCategory}
-        onSelectCategory={setSelectedCategory}
-        highlightedProjects={highlightedProjects}
-      />
+        <Projects
+          selectedCategory={selectedCategory}
+          onSelectCategory={setSelectedCategory}
+          highlightedProjects={highlightedProjects}
+        />
 
-      <Education />
+        <Education />
 
-      <Certificates />
+        <Certificates />
 
-      <Achievements />
+        <Achievements />
 
-      <Contact />
+        <Contact />
 
-      <Footer />
+        <Footer />
 
-      {/* Minimalist Verified CV Assistant Widget */}
-      <PortfolioAgentWidget
-        onFilterProjects={handleFilterProjects}
-        onHighlightProjects={handleHighlightProjects}
-      />
+        <PortfolioAgentWidget
+          onFilterProjects={handleFilterProjects}
+          onHighlightProjects={handleHighlightProjects}
+        />
+      </div>
     </main>
   );
 }

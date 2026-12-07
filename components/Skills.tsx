@@ -6,46 +6,36 @@ import {
   Bot,
   TrendingUp,
   Wrench,
-  Users,
   Search,
-  Sparkles,
-  ShieldCheck,
-  Cpu
+  BarChart3,
+  CheckCircle2,
+  ArrowRight
 } from "lucide-react";
-import { portfolioData } from "@/data/portfolioData";
+import { portfolioData, SkillLevel } from "@/data/portfolioData";
 import { SectionHeader } from "./SectionHeader";
+
+const levelStyles: Record<SkillLevel, string> = {
+  Advanced: "bg-blue-600/10 text-blue-900 border-blue-600/30",
+  Proficient: "bg-sky-600/10 text-sky-900 border-sky-600/30",
+  Working: "bg-white/70 text-slate-600 border-slate-400/30"
+};
+
+const levelDot: Record<SkillLevel, string> = {
+  Advanced: "bg-blue-600",
+  Proficient: "bg-sky-600",
+  Working: "bg-slate-400"
+};
 
 export const Skills: React.FC = () => {
   const [selectedCategory, setSelectedCategory] = useState<string>("All");
   const [searchQuery, setSearchQuery] = useState<string>("");
 
-  const categories = [
-    "All",
-    "Agentic AI & GenAI Technologies",
-    "Machine Learning & Risk Consulting",
-    "Data Science, EDA & Analytics",
-    "Core CS & Algorithmic Foundations",
-    "Platforms, Databases & Tools",
-    "Professional & Strategic Leadership"
-  ];
-
   const getCategoryIcon = (title: string) => {
-    switch (title) {
-      case "Agentic AI & GenAI Technologies":
-        return Bot;
-      case "Machine Learning & Risk Consulting":
-        return ShieldCheck;
-      case "Data Science, EDA & Analytics":
-        return TrendingUp;
-      case "Core CS & Algorithmic Foundations":
-        return Code2;
-      case "Platforms, Databases & Tools":
-        return Wrench;
-      case "Professional & Strategic Leadership":
-        return Users;
-      default:
-        return Cpu;
-    }
+    if (title.startsWith("Agentic")) return Bot;
+    if (title.startsWith("Machine")) return TrendingUp;
+    if (title.startsWith("Data")) return BarChart3;
+    if (title.startsWith("Core")) return Code2;
+    return Wrench;
   };
 
   const filteredCategories = portfolioData.skillCategories
@@ -55,112 +45,171 @@ export const Skills: React.FC = () => {
       const filteredSkills = cat.skills.filter((s) =>
         s.name.toLowerCase().includes(searchQuery.toLowerCase())
       );
-      return {
-        ...cat,
-        skills: filteredSkills
-      };
+      return { ...cat, skills: filteredSkills };
     })
     .filter((cat) => cat.skills.length > 0);
 
+  const countByLevel = (level: SkillLevel) =>
+    portfolioData.skillCategories.reduce(
+      (total, cat) => total + cat.skills.filter((s) => s.level === level).length,
+      0
+    );
+
   return (
     <section id="skills" className="py-24 relative overflow-hidden">
-      {/* Background soft glow */}
-      <div className="absolute top-1/2 right-1/4 -translate-y-1/2 w-[600px] h-[600px] bg-purple-600/10 rounded-full blur-[150px] pointer-events-none"></div>
+      <div className="absolute top-1/2 right-1/4 -translate-y-1/2 w-[600px] h-[600px] bg-sky-200/40 rounded-full blur-[150px] pointer-events-none"></div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        
-        {/* Section Header with smooth transition and NO cluttered box */}
         <SectionHeader
-          title="Skills &amp; Technology Stack"
-          subtitle="Specialized domain expertise spanning autonomous agentic systems, explainable machine learning, risk analytics, and quantitative engineering."
+          eyebrow="Capabilities"
+          title={"Skills & how I use them"}
+          subtitle="Grouped by domain, with an honest proficiency level and a pointer to where each area has actually been applied."
+          align="left"
         />
 
-        {/* Category Filter & Search Bar */}
-        <div className="flex flex-col md:flex-row items-center justify-between gap-4 mb-10">
-          
-          {/* Category Tabs */}
-          <div className="flex flex-wrap items-center justify-center md:justify-start gap-1.5 w-full md:w-auto">
-            {categories.map((cat) => (
+        {/* Level legend */}
+        <div className="flex flex-wrap items-center gap-x-6 gap-y-2 mb-8 text-[11px] text-slate-600">
+          <span className="font-mono uppercase tracking-wider text-slate-500 text-[10px]">
+            Proficiency
+          </span>
+          {(["Advanced", "Proficient", "Working"] as SkillLevel[]).map((level) => (
+            <span key={level} className="flex items-center gap-1.5">
+              <span className={`w-1.5 h-1.5 rounded-full ${levelDot[level]}`}></span>
+              {level}
+              <span className="text-slate-400 font-mono">({countByLevel(level)})</span>
+            </span>
+          ))}
+        </div>
+
+        {/* Filters + search */}
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
+          <div className="flex flex-wrap items-center gap-1.5">
+            {["All", ...portfolioData.skillCategories.map((c) => c.title)].map((cat) => (
               <button
                 key={cat}
                 onClick={() => setSelectedCategory(cat)}
-                className={`text-xs font-medium px-4 py-2 rounded-full transition-all duration-300 ${
+                className={`text-[11px] font-medium px-3.5 py-1.5 rounded-full transition-all duration-300 ${
                   selectedCategory === cat
-                    ? "bg-purple-600/25 text-purple-200 border border-purple-500/60 shadow-[0_0_20px_rgba(168,85,247,0.35)]"
-                    : "glass-pill text-slate-300 hover:text-white hover:border-purple-500/40"
+                    ? "bg-blue-700 text-white border border-blue-700"
+                    : "glass-pill text-slate-600 hover:text-slate-900"
                 }`}
               >
-                {cat === "All" ? "All Skills" : cat.split(" ")[0]}
+                {cat === "All" ? "All domains" : cat}
               </button>
             ))}
           </div>
 
-          {/* Search Box */}
-          <div className="relative w-full md:w-64">
-            <Search className="w-4 h-4 text-slate-500 absolute left-4 top-1/2 -translate-y-1/2" />
+          <div className="relative w-full md:w-64 shrink-0">
+            <Search className="w-4 h-4 text-slate-500 absolute left-3.5 top-1/2 -translate-y-1/2" />
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search skills (e.g. LangGraph)..."
-              className="w-full glass-card rounded-full pl-10 pr-4 py-2 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-purple-400 transition"
+              placeholder="Search a skill…"
+              className="w-full bg-white/80 border border-blue-900/12 rounded-full pl-10 pr-4 py-2 text-xs text-slate-900 placeholder-slate-400 focus:outline-none focus:border-blue-600 transition"
             />
           </div>
-
         </div>
 
-        {/* Skills Cards Grid with Bright Purple Hover */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {filteredCategories.map((category, idx) => {
+        {/* Technical skill cards */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+          {filteredCategories.map((category) => {
             const Icon = getCategoryIcon(category.title);
             return (
               <div
-                key={idx}
-                className="rounded-3xl glass-card glass-card-hover p-6 flex flex-col justify-between group hover:border-purple-500 hover:shadow-[0_0_35px_rgba(168,85,247,0.35)] transition-all duration-300"
+                key={category.title}
+                className="rounded-2xl glass-card p-6 flex flex-col group"
               >
-                <div>
-                  {/* Category Header */}
-                  <div className="flex items-center gap-3 mb-4">
-                    <div className="p-2.5 rounded-2xl bg-white/[0.04] text-purple-400 group-hover:scale-110 group-hover:bg-purple-600/20 transition-all duration-300">
-                      <Icon className="w-5 h-5" />
-                    </div>
-                    <div>
-                      <h3 className="text-sm font-bold text-white group-hover:text-purple-300 transition">
-                        {category.title}
-                      </h3>
-                      <p className="text-[11px] text-slate-400 leading-snug">{category.description}</p>
-                    </div>
+                <div className="flex items-start gap-3 mb-4">
+                  <div className="p-2 rounded-xl bg-blue-900/[0.04] text-blue-700 shrink-0 group-hover:bg-blue-600/15 transition">
+                    <Icon className="w-4 h-4" />
                   </div>
-
-                  {/* Skills Pills */}
-                  <div className="flex flex-wrap gap-2 pt-2">
-                    {category.skills.map((skill, sIdx) => (
-                      <span
-                        key={sIdx}
-                        className={`text-xs px-3 py-1.5 rounded-xl font-medium flex items-center gap-1.5 transition-all duration-300 ${
-                          skill.highlight
-                            ? "bg-purple-500/15 text-purple-200 border border-purple-400/40 shadow-[0_0_12px_rgba(168,85,247,0.2)]"
-                            : "glass-pill text-slate-300 hover:text-white hover:border-purple-400/40"
-                        }`}
-                      >
-                        {skill.highlight && <Sparkles className="w-3 h-3 text-purple-400" />}
-                        <span>{skill.name}</span>
-                      </span>
-                    ))}
+                  <div>
+                    <h3 className="text-sm font-bold text-slate-900 leading-snug">{category.title}</h3>
+                    <p className="text-[11px] text-slate-500 leading-snug mt-0.5">
+                      {category.description}
+                    </p>
                   </div>
                 </div>
 
-                <div className="mt-5 pt-3 border-t border-white/[0.07] flex items-center justify-between text-[11px] text-slate-500 font-mono">
-                  <span>{category.skills.length} competencies</span>
-                  <span className="text-purple-400 group-hover:translate-x-1 transition-transform">
-                    CV Verified &rarr;
-                  </span>
+                <ul className="space-y-1.5 flex-1">
+                  {category.skills.map((skill) => (
+                    <li
+                      key={skill.name}
+                      className="flex items-center justify-between gap-3 py-1 border-b border-blue-900/[0.06] last:border-0"
+                    >
+                      <span className="text-sm text-slate-700 leading-snug">{skill.name}</span>
+                      {skill.level && (
+                        <span
+                          className={`text-[9px] font-mono uppercase tracking-wider px-1.5 py-0.5 rounded border shrink-0 ${levelStyles[skill.level]}`}
+                        >
+                          {skill.level}
+                        </span>
+                      )}
+                    </li>
+                  ))}
+                </ul>
+
+                <div className="mt-4 pt-3 border-t border-blue-900/10 text-[10px] text-slate-500 leading-relaxed">
+                  {category.evidence}
                 </div>
               </div>
             );
           })}
         </div>
 
+        {filteredCategories.length === 0 && (
+          <p className="text-center text-xs text-slate-500 py-10">
+            No skills match “{searchQuery}”. Try a broader term.
+          </p>
+        )}
+
+        {/* Soft skills */}
+        <div id="soft-skills" className="mt-20 pt-14 border-t border-blue-900/10">
+          <div className="max-w-3xl mb-8">
+            <div className="flex items-center gap-2.5 mb-3">
+              <span className="h-[1px] w-6 bg-sky-600/50"></span>
+              <span className="text-[10px] font-mono text-sky-700 tracking-[0.2em] uppercase">
+                Beyond the stack
+              </span>
+            </div>
+            <h3 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">
+              Soft skills, with evidence
+            </h3>
+            <p className="mt-3 text-sm text-slate-600 leading-relaxed">
+              These are the parts of the job that decide whether technical work gets used. Each one
+              below is tied to something concrete rather than a claim.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+            {portfolioData.softSkills.map((skill) => (
+              <div key={skill.name} className="rounded-2xl glass-card p-6 flex flex-col">
+                <div className="flex items-center gap-2 mb-3">
+                  <CheckCircle2 className="w-4 h-4 text-sky-600 shrink-0" />
+                  <h4 className="text-sm font-bold text-slate-900 leading-snug">{skill.name}</h4>
+                </div>
+                <p className="text-sm text-slate-700 leading-relaxed mb-3">{skill.description}</p>
+                <div className="mt-auto pt-3 border-t border-blue-900/10">
+                  <span className="text-[9px] font-mono uppercase tracking-wider text-slate-500 block mb-1">
+                    Where it shows
+                  </span>
+                  <p className="text-xs text-slate-500 leading-relaxed">{skill.evidence}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <div className="mt-8">
+            <a
+              href="#projects"
+              className="inline-flex items-center gap-2 text-xs font-semibold text-blue-800 hover:text-blue-900 transition group"
+            >
+              <span>See these in practice</span>
+              <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
+            </a>
+          </div>
+        </div>
       </div>
     </section>
   );

@@ -28,22 +28,22 @@ export const LiquidFluidBackground: React.FC = () => {
     renderer.setSize(width, height);
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.15;
+    renderer.toneMappingExposure = 1.35;
     container.appendChild(renderer.domElement);
 
-    // 3. Dynamic Lighting with Purple, Silver & Deep Blue (Reduced Gold)
-    const ambientLight = new THREE.AmbientLight(0x0a0f24, 1.8);
+    // 3. Soft daylight palette: cream, mint and sky
+    const ambientLight = new THREE.AmbientLight(0xffffff, 2.2);
     scene.add(ambientLight);
 
-    const purpleLight = new THREE.PointLight(0xa855f7, 5.0, 14);
+    const purpleLight = new THREE.PointLight(0x5eead4, 2.2, 14);
     purpleLight.position.set(2.5, 2.8, 1.5);
     scene.add(purpleLight);
 
-    const silverLight = new THREE.PointLight(0xe2e8f0, 3.5, 12);
+    const silverLight = new THREE.PointLight(0xfef9ec, 3.0, 12);
     silverLight.position.set(-3, 2.2, 2);
     scene.add(silverLight);
 
-    const cyanLight = new THREE.PointLight(0x38bdf8, 3.5, 11);
+    const cyanLight = new THREE.PointLight(0x7dd3fc, 2.2, 11);
     cyanLight.position.set(0, -1, 3);
     scene.add(cyanLight);
 
@@ -52,14 +52,16 @@ export const LiquidFluidBackground: React.FC = () => {
     fluidGeometry.rotateX(-Math.PI * 0.42);
 
     const fluidMaterial = new THREE.MeshPhysicalMaterial({
-      color: 0x070b1a,
-      emissive: 0x090e24,
-      roughness: 0.1,
-      metalness: 0.4,
-      clearcoat: 0.95,
-      clearcoatRoughness: 0.08,
-      transmission: 0.45,
+      color: 0xdcefe6,
+      emissive: 0xeaf5f0,
+      roughness: 0.28,
+      metalness: 0.15,
+      clearcoat: 0.9,
+      clearcoatRoughness: 0.12,
+      transmission: 0.5,
       ior: 1.33,
+      opacity: 0.85,
+      transparent: true,
       wireframe: false,
     });
 
@@ -71,11 +73,11 @@ export const LiquidFluidBackground: React.FC = () => {
     const ribbonGeom = new THREE.PlaneGeometry(16, 6, 90, 45);
     ribbonGeom.rotateX(-Math.PI * 0.44);
     const ribbonMaterial = new THREE.MeshStandardMaterial({
-      color: 0x9333ea, // Vivid Purple
-      roughness: 0.18,
-      metalness: 0.65,
+      color: 0x14b8a6,
+      roughness: 0.3,
+      metalness: 0.2,
       transparent: true,
-      opacity: 0.38,
+      opacity: 0.18,
       wireframe: true,
     });
     const ribbonMesh = new THREE.Mesh(ribbonGeom, ribbonMaterial);
@@ -87,7 +89,7 @@ export const LiquidFluidBackground: React.FC = () => {
     const dropletGeometry = new THREE.SphereGeometry(0.048, 14, 14);
 
     const liquidDropletMat = new THREE.MeshPhysicalMaterial({
-      color: 0x38bdf8,
+      color: 0x7dd3fc,
       roughness: 0.05,
       metalness: 0.1,
       clearcoat: 1.0,
@@ -96,15 +98,15 @@ export const LiquidFluidBackground: React.FC = () => {
     });
 
     const purpleDropletMat = new THREE.MeshStandardMaterial({
-      color: 0xa855f7, // Bright Purple
-      roughness: 0.2,
-      metalness: 0.8,
+      color: 0x2dd4bf,
+      roughness: 0.35,
+      metalness: 0.2,
     });
 
     const silverDropletMat = new THREE.MeshStandardMaterial({
-      color: 0xf1f5f9, // Silver/Platinum
-      roughness: 0.15,
-      metalness: 0.9,
+      color: 0xfdfcf7,
+      roughness: 0.25,
+      metalness: 0.15,
     });
 
     interface DropletData {
@@ -156,7 +158,7 @@ export const LiquidFluidBackground: React.FC = () => {
     const rippleGeometry = new THREE.RingGeometry(0.045, 0.08, 24);
     rippleGeometry.rotateX(-Math.PI / 2);
     const rippleMaterial = new THREE.MeshBasicMaterial({
-      color: 0x9333ea, // Purple ripple
+      color: 0x5eead4,
       transparent: true,
       opacity: 0.0,
       side: THREE.DoubleSide,

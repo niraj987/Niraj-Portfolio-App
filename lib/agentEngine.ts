@@ -15,33 +15,32 @@ export interface AgentResponse {
 export function processAgentQuery(query: string): AgentResponse {
   const q = query.trim().toLowerCase();
 
-  // 1. Multi-Agent Credit Risk Suite / LangGraph / Financial Intelligence
+  // 1. Earnings Desk
   if (
-    q.includes("credit risk") ||
+    q.includes("earnings") ||
     q.includes("financial intelligence") ||
     q.includes("langgraph") ||
-    q.includes("shap") ||
-    q.includes("lightgbm") ||
-    q.includes("ccar") ||
-    q.includes("basel") ||
-    q.includes("fraud") ||
-    q.includes("underwriting")
+    q.includes("claim") ||
+    q.includes("equity") ||
+    q.includes("filing")
   ) {
     return {
-      reply: `Multi-Agent Credit Risk & Financial Intelligence Suite (Oct '26) [Verified CV Project]:
+      reply: `Earnings Desk — Multi-Agent Financial Intelligence Platform (Nov '26):
 
-• System Architecture: Architected an AI-powered credit risk assessment system using Python and LangGraph, coordinating five specialized agents to automate borrower verification, fraud detection, and loan evaluation.
-• Predictive Modeling: Developed LightGBM-based predictive models with SHAP explainability to estimate default probability, calculate expected credit loss (ECL), and identify key credit risk factors.
-• Regulatory Compliance: Integrated RAG-based regulatory analysis, fairness auditing, and CCAR stress testing to detect lending bias, assess financial risks, and generate transparent credit recommendations.
-• Tech Stack: Python, LangGraph, LangChain, LightGBM, SHAP, RAG, Vector Database, Pandas, NumPy, Scikit-learn, Basel III/IV, CCAR.`,
+• Architecture: six specialised LangGraph agents covering financial data extraction, revenue analysis, risk assessment and business outlook generation.
+• Verification: every claim in a generated report links back to the source statement it came from, so a reader can check it rather than trust it.
+• Interface: natural-language Q&A, what-if simulations, claim tracing and persistent report management in a full-stack dashboard.
+• Stack: Python, LangGraph, LangChain, React, Node.js, Express.js, SQLite, Vite, Tailwind CSS.
+• Links: github.com/niraj987/earnings-desk · earningsdesk-two.vercel.app`,
+
       actions: [
-        { label: "View Credit Risk Project", type: "scroll", target: "#project-credit-risk-suite" }
+        { label: "View Earnings Desk", type: "scroll", target: "#project-earnings-desk" }
       ],
-      highlightProjects: ["credit-risk-suite"]
+      highlightProjects: ["earnings-desk"]
     };
   }
 
-  // 2. Budget Buddy / Gemini AI Savings Agent
+  // 2. Budget Buddy
   if (
     q.includes("budget buddy") ||
     q.includes("savings") ||
@@ -50,12 +49,14 @@ export function processAgentQuery(query: string): AgentResponse {
     q.includes("catch-up")
   ) {
     return {
-      reply: `Budget Buddy – Gemini AI Savings Agent (Aug '26) [Verified CV Project]:
+      reply: `Budget Buddy — Autonomous Gemini AI Savings Agent (Aug '26):
 
-• Autonomous Savings Agent: Engineered an autonomous AI-powered financial savings agent using Google Gemini API, enabling users to set goals, log deposits, monitor progress, and receive personalized catch-up plans.
-• Autonomous Tool Chaining: Orchestrated a Plan-Act-Observe workflow with autonomous tool chaining, allowing the agent to automatically evaluate savings progress and generate accelerated 3-month recovery strategies when users fall behind schedule.
-• Intelligent Calculation: Automated intelligent savings calculations by tracking deadlines, expected progress, shortfalls, remaining balances, and revised monthly saving targets through persistent transaction history.
-• Tech Stack: Python, Google Gemini API, Flask, JavaScript, HTML5, CSS3, JSON, python-dotenv.`,
+• Autonomous savings agent: users set goals, log deposits, monitor progress and receive personalised catch-up plans.
+• Tool chaining: a Plan-Act-Observe workflow lets the agent evaluate progress itself and generate an accelerated three-month recovery strategy when the user falls behind.
+• Arithmetic: deadlines, expected progress, shortfalls, remaining balances and revised monthly targets over persistent transaction history.
+• Stack: Python, Google Gemini API, Flask, JavaScript, HTML5, CSS3, JSON.
+• Repository: github.com/niraj987/budget-buddy`,
+
       actions: [
         { label: "View Budget Buddy", type: "scroll", target: "#project-budget-buddy-gemini" }
       ],
@@ -63,104 +64,108 @@ export function processAgentQuery(query: string): AgentResponse {
     };
   }
 
-  // 3. Agentic AI & GenAI Technologies
+  // 3. Agentic AI & GenAI
   if (
     q.includes("agentic") ||
-    q.includes("ai") ||
     q.includes("genai") ||
     q.includes("rag") ||
     q.includes("mcp") ||
     q.includes("llm") ||
     q.includes("langchain") ||
-    q.includes("langsmith")
+    q.includes("multi-agent") ||
+    q.includes("agents")
   ) {
     return {
-      reply: `AI & GenAI Technologies [Verified from CV]:
+      reply: `Agentic AI & GenAI experience:
 
-• Technologies: LLMs, Machine Learning, Generative AI, Retrieval-Augmented Generation (RAG), Agentic AI, Model Context Protocol (MCP), AI Agents.
-• Frameworks: LangGraph, LangChain, LangSmith, Flask.
-• Specialized Architectures: Multi-agent coordination with 5 autonomous agents in LangGraph, Plan-Act-Observe workflows with Gemini API, and vector database embeddings for regulatory compliance.
-• Tools & Platforms: Antigravity, Claude, Jupyter Notebook, GitHub, VS Code, Kaggle.`,
+• Work: Earnings Desk (six coordinated LangGraph agents with claim-level verification) and Budget Buddy (Gemini agent with Plan-Act-Observe tool chaining).
+• Techniques: multi-agent state graphs, tool contracts, retrieval-augmented generation, embedding models, prompt architecture.
+• Frameworks: LangGraph, LangChain, LangSmith, LangFuse.
+• Supporting: the portfolio guide agent on this site resolves questions against structured site data rather than free-form generation.`,
+
       actions: [
         { label: "View Skills Section", type: "scroll", target: "#skills" },
         { label: "View Agentic AI Projects", type: "filter-projects", target: "Agentic AI & Risk" }
       ],
-      highlightProjects: ["credit-risk-suite", "budget-buddy-gemini"]
+      highlightProjects: ["earnings-desk", "budget-buddy-gemini"]
     };
   }
 
-  // 4. Risk Consulting & Risk Management
-  if (
-    q.includes("risk") ||
-    q.includes("consultant") ||
-    q.includes("stress test") ||
-    q.includes("compliance")
-  ) {
+  // 4. Risk Management
+  if (q.includes("risk") || q.includes("consultant") || q.includes("compliance")) {
     return {
-      reply: `Risk Management & Consulting [Verified from CV]:
+      reply: `Risk Management & Analysis:
 
-• Certification: Risk Management Specialization – Coursera (Mar '26).
-• Practical Implementation: Basel III/IV capital adequacy guidelines, Comprehensive Capital Analysis and Review (CCAR) stress testing, and Expected Credit Loss (ECL) calculation in the Multi-Agent Credit Risk Suite.
-• Methodologies: Bias auditing and fairness testing using RAG, default probability estimation, and SHAP explainable factor attribution.`,
+• Certification: Risk Management Specialization — Coursera (Mar '26).
+• Applied practice: risk assessment as one of the six agent roles in Earnings Desk, plus fraud detection with imbalanced transaction data.
+• Method: model evaluation with precision, recall and PR-AUC instead of accuracy, so the reported number reflects risk caught rather than volume classified.
+• Analytics: statistical hypothesis testing and segment breakdowns in the A/B testing analysis.`,
+
       actions: [
-        { label: "View Risk Project", type: "scroll", target: "#project-credit-risk-suite" },
+        { label: "View Fraud Detection Project", type: "scroll", target: "#project-credit-card-fraud" },
         { label: "View Certifications", type: "scroll", target: "#certificates" }
       ],
-      highlightProjects: ["credit-risk-suite"]
+      highlightProjects: ["credit-card-fraud", "earnings-desk"]
     };
   }
 
-  // 5. Machine Learning & ML Engineer
+  // 5. Machine Learning
   if (
-    q.includes("ml") ||
     q.includes("machine learning") ||
+    q.includes("ml") ||
     q.includes("model") ||
-    q.includes("lightgbm") ||
-    q.includes("scikit") ||
-    q.includes("churn")
+    q.includes("fraud") ||
+    q.includes("smote") ||
+    q.includes("imbalance") ||
+    q.includes("scikit")
   ) {
     return {
-      reply: `Machine Learning Expertise [Verified from CV]:
+      reply: `Machine Learning experience:
 
-• Core Frameworks & Libraries: Scikit-learn, LightGBM, NumPy, Pandas, Polars.
-• Mathematical Explainability: SHAP (SHapley Additive exPlanations) values to interpret feature importance and model decisions.
-• Applications: Default probability estimation, Credit risk scoring, and Customer Churn Prediction (86%+ precision using ensemble methods).`,
+• Core libraries: Scikit-learn, LightGBM, XGBoost, NumPy, Pandas, Polars.
+• Imbalanced data: SMOTE resampling for fraud detection, where fraud is a fraction of a percent of transactions.
+• Models used: Random Forest, Isolation Forest for anomaly detection, gradient boosting, logistic regression for baselines.
+• Explainability: SHAP values to interpret feature importance and model decisions.
+• Evaluation: precision, recall and PR-AUC chosen to match the decision, not default accuracy.`,
+
       actions: [
         { label: "View ML Projects", type: "filter-projects", target: "Machine Learning" }
       ],
-      highlightProjects: ["credit-risk-suite", "customer-churn"]
+      highlightProjects: ["credit-card-fraud"]
     };
   }
 
-  // 6. Data Science, Data Analyst & Analytics
+  // 6. Data Science & Analytics
   if (
     q.includes("data science") ||
     q.includes("data analyst") ||
-    q.includes("data") ||
+    q.includes("analytics") ||
     q.includes("eda") ||
     q.includes("power bi") ||
     q.includes("sql") ||
     q.includes("excel") ||
     q.includes("pandas") ||
-    q.includes("statistics")
+    q.includes("statistics") ||
+    q.includes("ab test") ||
+    q.includes("a/b")
   ) {
     return {
-      reply: `Data Science & Data Analytics [Verified from CV]:
+      reply: `Data Science & Analytics experience:
 
-• Analytical Competencies: Data Visualization, Exploratory Data Analysis (EDA), Statistics, Hypothesis testing, Data Analysis, Predictive analysis, Risk Management.
-• Programming & Libraries: Python, Pandas, Polars, Scikit-learn, NumPy, SQL.
-• Tools & Dashboards: Power BI, Excel, MySQL Workbench, Jupyter Notebook, Kaggle.
-• Academic Training: Lovely Professional University Data Analytics Training (Jun '25 - Jul '25) focused on collecting, cleaning, and processing datasets using Python, Excel, and MySQL, with interactive Power BI dashboards.
-• Certification: The Complete Data Analyst Bootcamp – Udemy (May '25).`,
+• Projects: crypto market volatility (rolling statistics, Sharpe ratios), e-commerce A/B testing (effect size with confidence intervals and segment breakdowns), healthcare risk analysis (imputation and hypothesis testing).
+• Competencies: exploratory data analysis, statistics, hypothesis testing, data cleaning and imputation, visualisation, predictive analysis.
+• Tools: Python, Pandas, Polars, SQL, Power BI, Excel, Jupyter Notebook.
+• Training: LPU Data Analytics & Business Intelligence training (Jun–Jul '25) and The Complete Data Analyst Bootcamp — Udemy.`,
+
       actions: [
         { label: "View Skills", type: "scroll", target: "#skills" },
-        { label: "View Training", type: "scroll", target: "#education" }
+        { label: "View Analytics Projects", type: "filter-projects", target: "Data Science & Analytics" }
       ],
-      highlightProjects: ["customer-churn", "crypto-analysis", "healthcare-analytics"]
+      highlightProjects: ["crypto-analysis", "ecommerce-ab-testing", "healthcare-analytics"]
     };
   }
 
-  // 7. Education & CGPA
+  // 7. Education
   if (
     q.includes("education") ||
     q.includes("cgpa") ||
@@ -173,24 +178,20 @@ export function processAgentQuery(query: string): AgentResponse {
     q.includes("percentage")
   ) {
     return {
-      reply: `Education Qualifications [Verified from CV]:
+      reply: `Education:
 
-• Lovely Professional University, Punjab, India:
-  Bachelor of Technology in Computer Science and Engineering
-  Current CGPA: 7.4 (Since Aug '23)
-• Chattradhari High School, Dalsinghsarai, Bihar:
-  Intermediate (Senior Secondary): 82.6% (Apr '19 - Mar '21)
-• Chattradhari High School, Dalsinghsarai, Bihar:
-  Matriculate (Secondary): 80.8% (Apr '18 - Mar '19)
-• Academic Training:
-  Lovely Professional University Data Analytics Training (Jun '25 - Jul '25): Python, MySQL, Excel, Power BI dashboards, and EDA.`,
+• Lovely Professional University, Punjab — B.Tech Computer Science and Engineering, CGPA 7.4 (since Aug '23).
+• Chattradhari High School, Dalsinghsarai, Bihar — Intermediate 82.6% (Apr '19 – Mar '21).
+• Chattradhari High School, Dalsinghsarai, Bihar — Matriculate 80.8% (Apr '18 – Mar '19).
+• Training: LPU Data Analytics & Business Intelligence (Jun–Jul '25) — Python, MySQL, Excel, Power BI and EDA.`,
+
       actions: [
         { label: "View Education Section", type: "scroll", target: "#education" }
       ]
     };
   }
 
-  // 8. LeetCode & Problem Solving
+  // 8. LeetCode & problem solving
   if (
     q.includes("leetcode") ||
     q.includes("dsa") ||
@@ -199,10 +200,11 @@ export function processAgentQuery(query: string): AgentResponse {
     q.includes("problem solving")
   ) {
     return {
-      reply: `Achievements & Problem Solving [Verified from CV]:
+      reply: `Problem solving:
 
-• Solved 200+ DSA Problems in Java on LeetCode (Aug '26).
-• Core Competencies: Data Structures & Algorithms, Dynamic Programming, Graph Theory, Trees, Recursion, Two-Pointers, and Binary Search with optimized time and space complexities.`,
+• 200+ Data Structures & Algorithms problems solved in Java on LeetCode (Aug '26).
+• Topics: Dynamic Programming, Graph Theory, Trees, Recursion, Two-Pointers and Binary Search, with attention to time and space complexity.`,
+
       actions: [
         { label: "View Achievements", type: "scroll", target: "#achievements" }
       ]
@@ -217,22 +219,23 @@ export function processAgentQuery(query: string): AgentResponse {
     q.includes("udemy")
   ) {
     return {
-      reply: `Verified Certifications [Direct from CV]:
+      reply: `Certifications:
 
-1. Risk Management Specialization – Coursera (Mar '26)
-2. The Complete Data Analyst Bootcamp – Udemy (May '25)
-3. Computer Communications – Coursera (Oct '24)
-4. Introduction to Hardware and Operating Systems – Coursera (Sep '24)
-5. The Bits and Bytes of Computer Networking – Coursera (Sep '24)
-6. Excel Dashboard for Beginners – Simplilearn (Apr '24)
-7. Learning Python for Data Analysis and Visualization Ver 1 – Udemy (Feb '24)`,
+1. Risk Management Specialization — Coursera (Mar '26)
+2. The Complete Data Analyst Bootcamp — Udemy (May '25)
+3. Computer Communications — Coursera (Oct '24)
+4. Introduction to Hardware and Operating Systems — Coursera (Sep '24)
+5. The Bits and Bytes of Computer Networking — Coursera (Sep '24)
+6. Excel Dashboard for Beginners — Simplilearn (Apr '24)
+7. Learning Python for Data Analysis and Visualization Ver 1 — Udemy (Feb '24)`,
+
       actions: [
         { label: "View All Certificates", type: "scroll", target: "#certificates" }
       ]
     };
   }
 
-  // 10. Volunteering & Social Work
+  // 10. Volunteering
   if (
     q.includes("ngo") ||
     q.includes("volunteer") ||
@@ -240,16 +243,17 @@ export function processAgentQuery(query: string): AgentResponse {
     q.includes("mother teresa")
   ) {
     return {
-      reply: `Volunteering & Community Impact [Verified from CV]:
+      reply: `Volunteering:
 
-• Mother Teresa Sanstha NGO Participation (Jun '24): Played a key role in delivering healthcare, food, education, and other outreach programs to underserved communities.`,
+• Mother Teresa Sanstha (Jun '24): helped deliver healthcare access, nutritional supplies and educational programmes to underprivileged communities.`,
+
       actions: [
         { label: "View Achievements", type: "scroll", target: "#achievements" }
       ]
     };
   }
 
-  // 11. Availability & Contact
+  // 11. Availability & contact
   if (
     q.includes("availability") ||
     q.includes("hire") ||
@@ -262,14 +266,15 @@ export function processAgentQuery(query: string): AgentResponse {
     q.includes("github")
   ) {
     return {
-      reply: `Contact & Availability [Verified from CV]:
+      reply: `Contact & availability:
 
-• Status: Actively available for AI Engineer, ML Engineer, Data Scientist, Data Analyst, and Risk Consultant roles.
+• Status: open to AI Engineer, ML Engineer, Data Scientist, Data Analyst and Risk Consultant roles.
 • Email: kumarniraj11045@gmail.com
 • Mobile: +91-9709678176
-• LinkedIn: https://www.linkedin.com/in/kumarniraj04/
-• GitHub: https://github.com/niraj987
+• LinkedIn: linkedin.com/in/kumarniraj04
+• GitHub: github.com/niraj987
 • Location: Punjab / Bihar, India`,
+
       actions: [
         { label: "Copy Email", type: "copy-email", target: "kumarniraj11045@gmail.com" },
         { label: "Download CV", type: "download-cv" },
@@ -278,7 +283,7 @@ export function processAgentQuery(query: string): AgentResponse {
     };
   }
 
-  // 12. Complete Skills Matrix
+  // 12. Skills matrix
   if (
     q.includes("skill") ||
     q.includes("language") ||
@@ -286,14 +291,14 @@ export function processAgentQuery(query: string): AgentResponse {
     q.includes("tools")
   ) {
     return {
-      reply: `Verified Technical & Soft Skills [Direct from CV]:
+      reply: `Technical & soft skills:
 
-• Languages: Python, Pandas, Polars, Scikit-learn, NumPy, HTML, CSS, JavaScript (Basic), SQL, C, C++, Java.
-• Frameworks: Flask, LangChain, LangGraph, LangSmith.
-• Tools/Platforms: Jupyter notebook, GitHub, VS Code, Power BI, Excel, MySQL Workbench, Kaggle, Antigravity, Claude.
-• AI & GenAI: LLMs, Machine Learning, Generative AI, Retrieval-Augmented Generation (RAG), Agentic AI, Model Context Protocol (MCP), AI Agents.
-• Core Competencies: Data Visualization, EDA, Statistics, Hypothesis testing, Data Analysis, Predictive analysis, Risk Management.
-• Soft Skills: Time Management, Adaptability, Problem-Solving, Leadership, Communication, Collaboration.`,
+• Languages: Python, SQL, Java, JavaScript, HTML, CSS, C, C++.
+• ML & AI: Scikit-learn, LightGBM, XGBoost, SMOTE, Isolation Forest, SHAP, RAG, embeddings, MCP.
+• Frameworks: LangGraph, LangChain, Flask, FastAPI, Node.js, Express, React.
+• Tools: Git & GitHub, Jupyter, Power BI, Excel, MySQL, SQLite, vector databases (Chroma, Pinecone, Weaviate), Vercel.
+• Soft skills: written communication, structuring ambiguity, ownership and delivery discipline, collaboration, knowledge transfer, domain adaptability.`,
+
       actions: [
         { label: "View Skills Section", type: "scroll", target: "#skills" },
         { label: "Download CV", type: "download-cv" }
@@ -301,49 +306,47 @@ export function processAgentQuery(query: string): AgentResponse {
     };
   }
 
-  // 13. Projects Overview
-  if (
-    q.includes("project") ||
-    q.includes("work") ||
-    q.includes("portfolio")
-  ) {
+  // 13. Projects overview
+  if (q.includes("project") || q.includes("work") || q.includes("portfolio")) {
     return {
-      reply: `Verified Projects [Direct from CV]:
+      reply: `Projects:
 
-1. Multi-Agent Credit Risk & Financial Intelligence Suite (Oct '26)
-   Python, LangGraph, LangChain, LightGBM, SHAP, RAG, Basel III/IV, CCAR. 5 specialized agents for borrower verification, fraud detection, and credit scoring.
-2. Budget Buddy – Gemini AI Savings Agent (Aug '26)
-   Python, Google Gemini API, Flask, Plan-Act-Observe tool chaining, automated 3-month recovery plans.
-3. Customer Churn Prediction & Retention Analytics (May '25)
-   Python, Scikit-learn, XGBoost, Pandas, EDA (86%+ precision).
-4. Cryptocurrency Market Volatility & Predictive Insights (Feb '25)
-   Python, Pandas, Time Series, Statistical Modeling.
-5. Healthcare Diagnostics & Clinical Risk Intelligence (Jan '25)
-   Python, Pandas, Seaborn, Statistical Hypothesis Testing.`,
+1. Earnings Desk — six-agent LangGraph financial intelligence platform with claim-level verification.
+   github.com/niraj987/earnings-desk
+2. Budget Buddy — autonomous Gemini savings agent with Plan-Act-Observe recovery plans.
+   github.com/niraj987/budget-buddy
+3. Interactive 3D Portfolio Guide Agent — this site, grounded in its own data.
+   github.com/niraj987/Niraj-Portfolio-App
+4. HealthSphere AI — multi-disease clinical decision support (FastAPI + React 19).
+   github.com/niraj987/healthsphere-ai
+5. Credit Card Fraud Detection — SMOTE, Random Forest and Isolation Forest with honest evaluation.
+   github.com/niraj987/Credit-card-fraud-Detection
+6. Cryptocurrency volatility analysis, e-commerce A/B testing and healthcare analytics.`,
+
       actions: [
         { label: "View All Projects", type: "scroll", target: "#projects" }
       ],
-      highlightProjects: ["credit-risk-suite", "budget-buddy-gemini"]
+      highlightProjects: ["earnings-desk", "budget-buddy-gemini"]
     };
   }
 
-  // Strict Anti-Hallucination Fallback: If not in verified CV, politely decline
+  // Fallback
   return {
-    reply: `I can only answer questions based strictly on Niraj Kumar's verified CV and portfolio credentials.
+    reply: `I answer from Niraj's verified CV and portfolio data only.
 
-Verified topics you can ask about:
-• Multi-Agent Credit Risk & Financial Intelligence Suite
-• Budget Buddy – Gemini AI Savings Agent
-• Academic Credentials & 7.4 CGPA at Lovely Professional University
-• Machine Learning, LightGBM & SHAP Explainability
-• Risk Management (Basel III/IV, CCAR)
-• Data Science, EDA, SQL & Power BI Dashboards
-• 200+ LeetCode DSA in Java
-• Verified Certifications (Coursera, Udemy, Simplilearn)
-• Availability & Direct Contact Details`,
+Things you can ask about:
+• Earnings Desk and Budget Buddy
+• Agentic AI, LangGraph and RAG work
+• Fraud detection and machine learning pipelines
+• Data science, SQL, Power BI and analytics projects
+• Education, CGPA and analytics training
+• 200+ LeetCode problems in Java
+• Certifications and volunteering
+• Availability and direct contact details`,
+
     actions: [
-      { label: "View CV Projects", type: "scroll", target: "#projects" },
-      { label: "View Verified Skills", type: "scroll", target: "#skills" },
+      { label: "View Projects", type: "scroll", target: "#projects" },
+      { label: "View Skills", type: "scroll", target: "#skills" },
       { label: "Contact Niraj", type: "scroll", target: "#contact" }
     ]
   };

@@ -61,7 +61,7 @@ export const Robot3DCanvas: React.FC<Robot3DCanvasProps> = ({
     dirLight.position.set(3, 4, 4);
     scene.add(dirLight);
 
-    const backLight = new THREE.DirectionalLight(0xec4899, 2.0);
+    const backLight = new THREE.DirectionalLight(0x5eead4, 2.0);
     backLight.position.set(-3, -2, -2);
     scene.add(backLight);
 
@@ -75,7 +75,7 @@ export const Robot3DCanvas: React.FC<Robot3DCanvasProps> = ({
 
     // Materials
     const chassisMaterial = new THREE.MeshPhysicalMaterial({
-      color: 0x111827,
+      color: 0xdce7e2,
       metalness: 0.85,
       roughness: 0.25,
       clearcoat: 0.6,
@@ -83,13 +83,13 @@ export const Robot3DCanvas: React.FC<Robot3DCanvasProps> = ({
     });
 
     const accentMaterial = new THREE.MeshStandardMaterial({
-      color: 0x2563eb,
+      color: 0x0f766e,
       metalness: 0.6,
       roughness: 0.3,
     });
 
     const visorMaterial = new THREE.MeshStandardMaterial({
-      color: 0x050505,
+      color: 0x122522,
       metalness: 0.9,
       roughness: 0.1,
     });
@@ -103,7 +103,7 @@ export const Robot3DCanvas: React.FC<Robot3DCanvasProps> = ({
     });
 
     const ringMaterial = new THREE.MeshBasicMaterial({
-      color: 0x818cf8,
+      color: 0x2dd4bf,
       wireframe: true,
       transparent: true,
       opacity: 0.4,
